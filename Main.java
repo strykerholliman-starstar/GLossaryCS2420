@@ -80,7 +80,7 @@ public class Main {
 				showWord(g, getConsoleInput("Enter word"));
 				break;
 			case "4":
-				showFirstOrLast(g, g.firstWord());
+				showFirstOrLast(g, g.firstword());
 				break;
 			case "5":
 				showFirstOrLast(g, g.lastWord());
@@ -138,7 +138,7 @@ public class Main {
 		System.out.println("Total definitions: " + g.definitionCount());
 		System.out.println("Average definitions per word: " + String.format("%.3f", g.averageDefinitions()));
 		System.out.println("Parts of speech used: " + g.partOfSpeechCount());
-		System.out.println("First word: " + (g.firstWord() == null ? "none" : g.firstWord()));
+		System.out.println("First word: " + (g.firstword() == null ? "none" : g.firstword()));
 		System.out.println("Last word: " + (g.lastWord() == null ? "none" : g.lastWord()));
 	}
 
@@ -159,9 +159,11 @@ public class Main {
 			System.out.println("No Words in that range");
 			return;
 		}
+		StringBuilder sb = new StringBuilder();
 		for (String w : result) {
-			System.out.println(w);
+			sb.append(w).append(System.lineSeparator());
 		}
+		System.out.print(sb);
 	}
 
 	/**
@@ -176,11 +178,12 @@ public class Main {
 			System.out.println("Word not found: " + word);
 			return;
 		}
-		System.out.println(word);
+		StringBuilder sb = new StringBuilder();
+		sb.append(word).append(System.lineSeparator());
 		for (Entry e : entries) {
-			System.out.println(e);
-
+			sb.append(e).append(System.lineSeparator());
 		}
+		System.out.print(sb);
 	}
 
 	/**

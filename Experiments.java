@@ -84,7 +84,7 @@ public class Experiments {
 
 		@Override
 		protected void runComputation() {
-			sink += glossary.getWordsInRange(glossary.firstWord(), glossary.lastWord()).size();
+			sink += glossary.getWordsInRange(glossary.firstword(), glossary.lastWord()).size();
 		}
 	}
 
@@ -212,7 +212,7 @@ public class Experiments {
 			for (int i = 0; i < METADATA_CALLS; i++) {
 				sink += glossary.wordCount() + glossary.definitionCount()
 						+ (long) (glossary.averageDefinitions() * 1000) + glossary.partOfSpeechCount()
-						+ glossary.firstWord().length() + glossary.lastWord().length();
+						+ glossary.firstword().length() + glossary.lastWord().length();
 			}
 		}
 	}
